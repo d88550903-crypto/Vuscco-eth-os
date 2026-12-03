@@ -1,35 +1,33 @@
-name: Build Standoff 2 Cheat
+name: Build Cheat
 
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Позволяет запускать сборку вручную
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
+    - uses: actions/checkout@v4
+    
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
         java-version: '17'
         distribution: 'temurin'
-
+        
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
-
+      
     - name: Grant execute permission for gradlew
       run: chmod +x ./gradlew
-
+      
     - name: Build with Gradle
       run: ./gradlew assembleRelease
-
-    - name: Upload APK/Library
+      
+    - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
         name: cheat-build
-        path: app/build/outputs/apk/release/*.apk # или путь к .so файлу, зависит от структуры
+        path: app/build/outputs/apk/release/*.apk
